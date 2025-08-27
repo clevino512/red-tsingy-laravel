@@ -19,9 +19,6 @@ class ClientController extends Controller
         $number_parking               = $request->input('number_parking', 0);
         $number_sejour                = $request->input('number_sejour', 0);
 
-
-
-
         $user = auth()->user();
 
 
@@ -63,7 +60,7 @@ class ClientController extends Controller
 
             'number_sejour' => $number_sejour,
             'total_price_hebergement' => $request->id,
-            
+
             'total_price' => $request->id,
         ]);
 
