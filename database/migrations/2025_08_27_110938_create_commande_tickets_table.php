@@ -24,13 +24,35 @@ return new class extends Migration
                   ->onDelete('cascade');
 
             $table->string('numero_commande')->unique();
-            $table->string('type_person');
-            $table->integer('number_adulte');
-            $table->integer('number_enfant');
+            
             $table->integer('number_person');
+
+            $table->integer('number_adulte');
             $table->integer('total_price_adulte');
+
+            $table->integer('number_enfant');
             $table->integer('total_price_enfant');
+
+            $table->integer('number_residant_adulte');
+            $table->integer('total_price_residant_adulte');
+
+            $table->integer('number_residant_enfant');
+            $table->integer('total_price_residant_enfant');
+
+            $table->integer('number_non_residant_adulte');
+            $table->integer('total_price_non_residant_adulte');
+
+            $table->integer('number_non_residant_enfant');
+            $table->integer('total_price_non_residant_enfant');
+
+            $table->integer('number_parking');
+            $table->integer('total_price_parking');
+
+            $table->integer('number_sejour');
+            $table->integer('total_price_hebergement');
+
             $table->integer('total_price');
+
             $table->timestamps();
         });
     }
