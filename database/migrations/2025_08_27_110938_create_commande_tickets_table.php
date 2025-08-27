@@ -23,6 +23,10 @@ return new class extends Migration
                   ->constrained()
                   ->onDelete('cascade');
 
+            $table->foreignId('hebergement_id')
+                  ->constrained()
+                  ->onDelete('cascade');
+
             $table->string('numero_commande')->unique();
             
             $table->integer('number_person');
