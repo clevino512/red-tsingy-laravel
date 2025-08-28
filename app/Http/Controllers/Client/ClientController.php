@@ -10,8 +10,16 @@ class ClientController extends Controller
 {
     public function createCommandeTickets(Request $rquest)
     {
-        $number_residant_adulte       = $request->input('number_residant_adulte', 0);
-        $number_sejour                = $request->input('number_sejour', 0);
+        $number_resident_adulte = $request->input('number_resident_adulte', 0);
+        $number_non_resident_adulte = $request->input('number_non_resident_adulte', 0);
+        $number_resident_adulte = $request->input('number_resident_adulte', 0);
+        $number_non_resident_enfant = $request->input('number_non_resident_enfant', 0);
+
+        $vehicule = $request->input('vehicule', 0);
+        $number_vehicule = $request->input('number_vehicule', 0);
+        
+        $hebergement = $request->input('hebergement', 0);
+        $number_sejour = $request->input('number_sejour', 0);
 
         $user = auth()->user();
 
