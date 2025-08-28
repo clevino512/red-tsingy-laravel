@@ -18,7 +18,7 @@ Route::get('/auth/google/callback', [GoogleController::class, 'googleConnexion']
     ->name('googleConnexion');
 
 Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
-    return $request->user();
+    return response()->json($request->user());
 });
 
 Route::middleware(['auth:sanctum'])->group(function () {
