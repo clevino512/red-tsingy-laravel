@@ -18,9 +18,14 @@ class ClientController extends Controller
         $hebergement_id               = $request->input('hebergement_id');
         $number_parking               = $request->input('number_parking', 0);
         $number_sejour                = $request->input('number_sejour', 0);
+        $number_chambre_familiale     = $request->input('number_chambre_familiale', 0);
+        $number_sejour                = $request->input('number_sejour', 0);
+        $number_sejour                = $request->input('number_sejour', 0);
+        $number_sejour                = $request->input('number_sejour', 0);
+        $number_sejour                = $request->input('number_sejour', 0);
+        $number_sejour                = $request->input('number_sejour', 0);
 
         $user = auth()->user();
-
 
         $categories = [
             'residant_adulte' => $request->number_residant_adulte ?? 0,
@@ -33,8 +38,6 @@ class ClientController extends Controller
 
         $commande = Commande_ticket::create([
             'user_id' => $user->id,
-            'mode_entree_id' => $mode_entree_id,
-            'hebergement_id' => $hebergement_id,
             'number_person' => $number_residant_adulte + $number_residant_enfant + $number_non_residant_adulte + $number_non_residant_enfant,
 
             'number_adulte' => $number_residant_adulte + $number_non_residant_adulte,
@@ -55,11 +58,7 @@ class ClientController extends Controller
             'number_non_residant_enfant' => $number_non_residant_enfant,
             'total_price_non_residant_enfant' => $request->id,
 
-            'number_parking' => $number_parking,
-            'total_price_parking' => $request->id,
-
             'number_sejour' => $number_sejour,
-            'total_price_hebergement' => $request->id,
 
             'total_price' => $request->id,
         ]);

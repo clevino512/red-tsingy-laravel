@@ -18,14 +18,6 @@ return new class extends Migration
             $table->foreignId('user_id')
                   ->constrained()
                   ->onDelete('cascade');
-            
-            $table->foreignId('mode_entree_id')
-                  ->constrained()
-                  ->onDelete('cascade');
-
-            $table->foreignId('hebergement_id')
-                  ->constrained()
-                  ->onDelete('cascade');
 
             $table->string('numero_commande')->unique();
             
@@ -49,26 +41,26 @@ return new class extends Migration
             $table->integer('number_non_residant_enfant');
             $table->integer('total_price_non_residant_enfant');
 
-            $table->integer('number_parking');
-            $table->integer('total_price_parking');
+            //$table->integer('number_parking');
+            //$table->integer('total_price_parking');
 
             $table->integer('number_sejour');
 
-            $table->integer('number_chambre_familiale');
-            $table->integer('total_price_chambre_familiale');
+            //$table->integer('number_chambre_familiale');
+            //$table->integer('total_price_chambre_familiale');
 
-            $table->integer('number_chambre_simple');
-            $table->integer('total_price_chambre_simple');
+            //$table->integer('number_chambre_simple');
+            //$table->integer('total_price_chambre_simple');
 
-            $table->integer('number_chambre_couple');
-            $table->integer('total_price_chambre_couple');
+            //$table->integer('number_chambre_couple');
+            //$table->integer('total_price_chambre_couple');
 
-            $table->integer('number_etoile_tante');
-            $table->integer('total_price_etoile_tante');
+            //$table->integer('number_etoile_tante');
+            //$table->integer('total_price_etoile_tante');
 
-            $table->integer('total_price_hebergement');
+            //$table->integer('total_price_hebergement');
 
-            $table->integer('total_price');
+            //$table->integer('total_price');
 
             $table->timestamps();
         });

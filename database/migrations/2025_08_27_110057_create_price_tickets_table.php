@@ -15,6 +15,10 @@ return new class extends Migration
             $table->engine = 'InnoDB';
 
             $table->id();
+            $table->foreignId('commande_id')
+                  ->constrained()
+                  ->onDelete('cascade');
+            
             $table->string('type_user')->unique();
             $table->integer('price');
             $table->timestamps();

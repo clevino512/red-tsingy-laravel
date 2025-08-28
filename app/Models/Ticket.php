@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Commande_ticket;
+use App\Models\Price_ticket;
 
 class Ticket extends Model
 {
@@ -13,4 +15,14 @@ class Ticket extends Model
         'date_start',
         'date_end',
     ];
+
+    public function commande()
+    {
+        return $this->belongsTo(Commande_ticket::class);
+    }
+
+    public function price_ticket()
+    {
+        return $this->belongsTo(Price_ticket::class);
+    }
 }

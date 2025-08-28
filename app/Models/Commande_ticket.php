@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use App\Models\User;
+use App\Models\Ticket;
+use App\Models\Mode_entree;
+use App\Models\Hebergement;
 
 class Commande_ticket extends Model
 {
@@ -34,5 +37,20 @@ class Commande_ticket extends Model
     public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+    public function mode_entrees()
+    {
+        return $this->hasMany(Mode_entree::class);
+    }
+
+    public function hebergements()
+    {
+        return $this->hasMany(Hebergement::class);
     }
 }
