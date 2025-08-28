@@ -70,4 +70,61 @@ class UserController extends Controller
         ]);
     }
 
+
+    public function storeReceptionniste(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'phone' => ['required', 'string', 'max:20', 'unique:users,phone'],
+            'nationality' => ['required', 'in:resident,non_resident'],
+            'password' => [
+                'required',
+                Password::min(8)
+                    ->letters()
+                    ->mixedCase()
+                    ->numbers()
+                    ->symbols()
+            ],
+        ], [
+            'name.required' => 'Le nom est obligatoire.',
+            'email.required' => 'L’adresse e-mail est obligatoire.',
+            'email.email'    => 'L’adresse e-mail doit être valide.',
+            'email.unique'   => 'Cette adresse e-mail est déjà utilisée.',
+            'phone.required' => 'Le numéro de téléphone est obligatoire.',
+            'phone.unique'   => 'Ce numéro de téléphone est déjà utilisé.',
+            'nationality.required' => 'La nationalité est obligatoire.',
+            'nationality.in'       => 'La nationalité doit être soit "resident" soit "non_resident".',
+            'password.required'  => 'Le mot de passe est obligatoire.',
+            'password.min'       => 'Le mot de passe doit contenir au moins 8 caractères.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Erreur de validation',
+                'errors'  => $validator->errors(),
+            ], 422);
+        }
+
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'phone' => $request->phone,
+            'nationality' => $request->nationality,
+            'password' => Hash::make($request->password),
+        ]);
+
+        $user->assignRole('receptioniste');
+
+        event(new Registered($user));
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Receptioniste créé avec succès!',
+            'user' => $user,
+            'roles' => $user->getRoleNames(),
+        ], 201);
+    }
+
 }

@@ -24,6 +24,10 @@ Route::middleware(['auth:sanctum'])->get('/user', function (Request $request) {
 
 Route::middleware(['auth:sanctum'])->group(function () {
 
+    Route::middleware(['role:admin'])->group(function () {
+        Route::post('/register-recept', [UserController::class, 'storeReceptionniste']);
+    });
+
     Route::middleware(['role:client'])->group(function () {
         Route::post('/commande-tickets', [ClientController::class, 'createCommandeTickets']);
     });
