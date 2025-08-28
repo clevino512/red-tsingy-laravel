@@ -41,6 +41,10 @@ class ClientController extends Controller
     $commande = Commande_ticket::create([
         'user_id'        => $user->id,
         'number_sejour'  => $number_sejour,
+        'vehicule'  => $request->input('vehicule', ''),
+        'vehiculeCount'  => $request->input('vehiculeCount', ''),
+        'hebergement'=> $request->input('hebergement'),
+        'prixTotal'=> $request->input('prixTotal'),
         'numero_commande'=> $numeroCommande,
     ]);
 
@@ -49,7 +53,7 @@ class ClientController extends Controller
 
     // Map des libellés à afficher
     $labels = [
-        'resident_adulte'     => "Résidant Adulte",
+        'resident_adulte'     => "RESIDANT ADULTE",
         'non_resident_adulte' => "Non Résidant Adulte",
         'resident_enfant'     => "Résidant Enfant",
         'non_resident_enfant' => "Non Résidant Enfant",
@@ -66,8 +70,8 @@ class ClientController extends Controller
                     'price_ticket_id'    => $prices[$type]->id,
                     'type_user'          => $type,
                     'statut'             => 'Non accès',
-                    'date_start'         => now(),
-                    'date_end'           => now()->addDay(),
+                    'date_start'         => $request->input('dateEntree', ''),
+                    'date_end'           => $request->input('dateExpiration', ''),
                     'code'               => $uniqueCode,
                 ]);
 

@@ -21,7 +21,10 @@ return new class extends Migration
 
             $table->string('numero_commande')->unique();
 
-            $table->integer('number_sejour');
+            $table->string('vehicule');
+            $table->integer('vehiculeCount');
+            $table->string('hebergement');
+            $table->integer('prixTotal');
             
             //$table->integer('number_person');
 
