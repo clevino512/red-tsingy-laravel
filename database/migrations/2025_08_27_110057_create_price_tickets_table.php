@@ -15,7 +15,7 @@ return new class extends Migration
             $table->engine = 'InnoDB';
 
             $table->id();
-            $table->foreignId('commande_id')
+            $table->foreignId('commande_ticket_id')
                   ->constrained()
                   ->onDelete('cascade');
             
