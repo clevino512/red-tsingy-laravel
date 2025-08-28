@@ -15,9 +15,6 @@ return new class extends Migration
             $table->engine = 'InnoDB';
 
             $table->id();
-            $table->foreignId('commande_ticket_id')
-                  ->constrained()
-                  ->onDelete('cascade');
             
             $table->string('type_user')->unique();
             $table->integer('price');

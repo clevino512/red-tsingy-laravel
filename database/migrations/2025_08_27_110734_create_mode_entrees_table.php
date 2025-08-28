@@ -16,10 +16,6 @@ return new class extends Migration
             
             $table->id();
 
-            $table->foreignId('commande_ticket_id')
-                  ->constrained()
-                  ->onDelete('cascade');
-
             $table->string('name');
             $table->integer('price');
             $table->timestamps();
