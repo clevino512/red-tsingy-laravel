@@ -46,6 +46,14 @@ class ClientController extends Controller
 
     $prices = Price_ticket::all()->keyBy('type_user');
     $ticketsGenerated = [];
+
+    // Map des libellés à afficher
+    $labels = [
+        'resident_adulte'     => "Résidant Adulte",
+        'non_resident_adulte' => "Non Résidant Adulte",
+        'resident_enfant'     => "Résidant Enfant",
+        'non_resident_enfant' => "Non Résidant Enfant",
+    ];
     
     foreach ($ticketsToCreate as $type => $quantity) {
         if ($quantity > 0 && isset($prices[$type])) {
@@ -91,13 +99,32 @@ class ClientController extends Controller
                         imageline($background, 0, $y, $width, $y, $color);
                     }
 
-                    // Ajouter texte "TSINGY ROUGE"
-                    $font = public_path('fonts/arial.ttf'); // mets un .ttf ici
+                    // Ajouter textes
+                    $font = public_path('fonts/arial.ttf'); // police custom
+                    $label = $labels[$type] ?? "Ticket";
+
                     if (file_exists($font)) {
-                        imagettftext($background, 40, 0, 50, 100, $white, $font, "TSINGY ROUGE");
+                        // Titre principal (TSINGY ROUGE en haut centre)
+                        $titleBox = imagettfbbox(50, 0, $font, "TSINGY ROUGE");
+                        $titleWidth = $titleBox[2] - $titleBox[0];
+                        $titleX = ($width - $titleWidth) / 2;
+                        imagettftext($background, 50, 0, $titleX, 100, $white, $font, "TSINGY ROUGE");
+
+                        // Libellé type (à gauche sous le titre)
+                        imagettftext($background, 30, 0, 50, 180, $white, $font, $label);
+
+                        // Dates (en bas à gauche)
+                        $dateText = "Valide du " . $ticket->date_start->format('d/m/Y') . 
+                                    " au " . $ticket->date_end->format('d/m/Y');
+                        imagettftext($background, 20, 0, 50, $height - 50, $white, $font, $dateText);
                     } else {
-                        // fallback texte basique
-                        imagestring($background, 5, 50, 50, "TSINGY ROUGE", $white);
+                        // fallback si pas de TTF
+                        imagestring($background, 5, 300, 50, "TSINGY ROUGE", $white);
+                        imagestring($background, 4, 50, 150, $label, $white);
+                        imagestring($background, 3, 50, $height - 50, 
+                            "Du " . $ticket->date_start->format('d/m/Y') . " au " . $ticket->date_end->format('d/m/Y'), 
+                            $white
+                        );
                     }
 
                     // Positionner QR Code en bas à droite
