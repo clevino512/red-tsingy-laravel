@@ -18,16 +18,22 @@ return new class extends Migration
             $table->foreignId('commande_ticket_id')
                   ->constrained()
                   ->onDelete('cascade');
-
+        
             $table->foreignId('price_ticket_id')
                   ->constrained()
                   ->onDelete('cascade');
-
+        
+            $table->uuid('code')->unique();
+            $table->string('qr_path')->nullable();
+        
             $table->string('type_user');
             $table->enum('statut', ['Accès', 'Non accès'])->default('Non accès');
-            $table->date('date_start');
-            $table->date('date_end');
+            $table->dateTime('date_start');
+            $table->dateTime('date_end');
             $table->timestamps();
+        
+            $table->index('commande_ticket_id');
+            $table->index('code');
         });
     }
 

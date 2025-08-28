@@ -12,9 +12,13 @@ class Ticket extends Model
         'commande_ticket_id',
         'price_ticket_id',
         'type_user',
+        'statut',
         'date_start',
         'date_end',
+        'code',
+        'qr_path'
     ];
+    
 
     public function commande()
     {
