@@ -53,6 +53,19 @@ return new class extends Migration
             $table->integer('total_price_parking');
 
             $table->integer('number_sejour');
+
+            $table->integer('number_chambre_familiale');
+            $table->integer('total_price_chambre_familiale');
+
+            $table->integer('number_chambre_simple');
+            $table->integer('total_price_chambre_simple');
+
+            $table->integer('number_chambre_couple');
+            $table->integer('total_price_chambre_couple');
+
+            $table->integer('number_etoile_tante');
+            $table->integer('total_price_etoile_tante');
+
             $table->integer('total_price_hebergement');
 
             $table->integer('total_price');

@@ -24,6 +24,7 @@ return new class extends Migration
                   ->onDelete('cascade');
 
             $table->string('type_user');
+            $table->enum('statut', ['Accès', 'Non accès'])->default('Non accès');
             $table->date('date_start');
             $table->date('date_end');
             $table->timestamps();

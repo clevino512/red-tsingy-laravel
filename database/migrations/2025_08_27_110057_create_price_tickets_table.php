@@ -15,7 +15,7 @@ return new class extends Migration
             $table->engine = 'InnoDB';
 
             $table->id();
-            $table->enum('type_user', ['resident_adulte', 'resident_enfant', 'non_resident_adulte', 'non_resident_enfant']);
+            $table->string('type_user')->unique();
             $table->integer('price');
             $table->timestamps();
         });

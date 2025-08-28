@@ -29,8 +29,17 @@ Route::middleware(['auth:sanctum'])->group(function () {
 
     Route::middleware(['role:receptioniste'])->group(function () {
         Route::post('/price-tickets-store', [PriceTicketController::class, 'store']);
+        Route::put('/price-tickets-update/{id}', [PriceTicketController::class, 'update']);
+        Route::delete('/price-tickets-destroy/{id}', [PriceTicketController::class, 'destroy']);
+
+
         Route::post('/mode-entrees-store', [ModeEntreeController::class, 'store']);
+        Route::put('/mode-entrees-update/{id}', [ModeEntreeController::class, 'update']);
+        Route::delete('/mode-entrees-destroy/{id}', [ModeEntreeController::class, 'destroy']);
+
         Route::post('/hebergements-store', [HebergementController::class, 'store']);
+        Route::put('/hebergements-update/{id}', [HebergementController::class, 'update']);
+        Route::delete('/hebergements-destroy/{id}', [HebergementController::class, 'destroy']);
 
         Route::get('/roles', [RoleController::class, 'index']);
         Route::post('/roles', [RoleController::class, 'store']);
@@ -41,7 +50,6 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/mode-entrees', [ModeEntreeController::class, 'index']);
     Route::get('/hebergements', [HebergementController::class, 'index']);
 });
-
 
 require __DIR__.'/auth.php';
 

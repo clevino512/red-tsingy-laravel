@@ -23,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Alias de middlewares (routes protégées par vérification email)
         $middleware->alias([
             'verified' => \App\Http\Middleware\EnsureEmailIsVerified::class,
+            'role'     => \App\Http\Middleware\RoleMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

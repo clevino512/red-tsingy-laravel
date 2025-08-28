@@ -24,6 +24,7 @@ class AuthenticatedSessionController extends Controller
         return response()->json([
             'message' => 'Connexion réussie!',
             'user' => $user,
+            'roles' => $user->getRoleNames(),
             'access_token' => $token,
             'token_type' => 'Bearer',
         ]);

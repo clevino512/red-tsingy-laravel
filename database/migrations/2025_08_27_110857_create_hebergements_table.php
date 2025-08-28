@@ -15,7 +15,7 @@ return new class extends Migration
             $table->engine = 'InnoDB';
 
             $table->id();
-            $table->enum('hebergement', ['Familiale', 'Simple', 'Double']);
+            $table->string('hebergement')->unique();
             $table->integer('price');
             $table->timestamps();
         });
