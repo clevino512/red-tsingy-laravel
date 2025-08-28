@@ -8,6 +8,7 @@ use App\Http\Controllers\PriceTicketController;
 use App\Http\Controllers\ModeEntreeController;
 use App\Http\Controllers\HebergementController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
 
 Route::get('/auth/google/redirect', [GoogleController::class, 'googleRedirect'])
     ->middleware('guest:sanctum')
@@ -49,6 +50,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/price-tickets', [PriceTicketController::class, 'index']);
     Route::get('/mode-entrees', [ModeEntreeController::class, 'index']);
     Route::get('/hebergements', [HebergementController::class, 'index']);
+
+    Route::put('/user-update/{id}', [UserController::class, 'update']);
 });
 
 require __DIR__.'/auth.php';
