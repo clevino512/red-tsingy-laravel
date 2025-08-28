@@ -54,9 +54,9 @@ class ClientController extends Controller
     // Map des libellés à afficher
     $labels = [
         'resident_adulte'     => "RESIDANT ADULTE",
-        'non_resident_adulte' => "Non Résidant Adulte",
-        'resident_enfant'     => "Résidant Enfant",
-        'non_resident_enfant' => "Non Résidant Enfant",
+        'non_resident_adulte' => "NON RESIDENT ADULTE",
+        'resident_enfant'     => "RESIDENT ENFANT",
+        'non_resident_enfant' => "NON RESIDENT ENFANT",
     ];
     
     foreach ($ticketsToCreate as $type => $quantity) {
