@@ -53,12 +53,7 @@ class ClientController extends Controller
             'resident_enfant'      => (int)($request->input('number_resident_enfant')),
             'non_resident_enfant'  => (int)($request->input('number_non_resident_enfant')),
         ];
-
-        return response()->json([
-            'status' => 'success',
-            'ticketsToCreate' => $ticketsToCreate
-        ]);
-
+        
         if (array_sum($ticketsToCreate) === 0) {
             return response()->json([
                 'status'  => 'error',
