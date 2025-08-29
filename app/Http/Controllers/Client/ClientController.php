@@ -99,7 +99,7 @@ class ClientController extends Controller
         ];
 
         foreach ($ticketsToCreate as $type => $quantity) {
-            if ($quantity > 0) continue;
+            if ($quantity <= 0) continue;
 
             if (!isset($prices[$type])) {
                 return response()->json([
