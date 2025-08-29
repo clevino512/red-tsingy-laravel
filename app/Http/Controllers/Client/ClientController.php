@@ -43,11 +43,13 @@ class ClientController extends Controller
             ], 422);
         }
 
+        $data = $request->json()->all();
+
         $ticketsToCreate = [
-            'resident_adulte'      => (int)$request->input('number_resident_adulte', 0),
-            'non_resident_adulte'  => (int)$request->input('number_non_resident_adulte', 0),
-            'resident_enfant'      => (int)$request->input('number_resident_enfant', 0),
-            'non_resident_enfant'  => (int)$request->input('number_non_resident_enfant', 0),
+            'resident_adulte'      => (int)($data['number_resident_adulte'] ?? 0),
+            'non_resident_adulte'  => (int)($data['number_non_resident_adulte'] ?? 0),
+            'resident_enfant'      => (int)($data['number_resident_enfant'] ?? 0),
+            'non_resident_enfant'  => (int)($data['number_non_resident_enfant'] ?? 0),
         ];
 
         if (array_sum($ticketsToCreate) === 0) {
