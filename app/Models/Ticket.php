@@ -11,12 +11,14 @@ class Ticket extends Model
     protected $fillable = [
         'commande_ticket_id',
         'price_ticket_id',
+        'code',
+        'qr_path',
         'type_user',
         'statut',
         'date_start',
         'date_end',
-        'code',
-        'qr_path'
+        'commande_ticket_id',
+        'code'
     ];
     
 
