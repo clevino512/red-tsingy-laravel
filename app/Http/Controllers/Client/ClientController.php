@@ -40,7 +40,6 @@ class ClientController extends Controller
 
     $commande = Commande_ticket::create([
         'user_id'        => $user->id,
-        'number_sejour'  => $number_sejour,
         'vehicule'  => $request->input('vehicule', ''),
         'vehiculeCount'  => $request->input('vehiculeCount', ''),
         'hebergement'=> $request->input('hebergement'),
