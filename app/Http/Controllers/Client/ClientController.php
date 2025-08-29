@@ -53,7 +53,7 @@ class ClientController extends Controller
             'resident_enfant'      => (int)($request->input('number_resident_enfant')),
             'non_resident_enfant'  => (int)($request->input('number_non_resident_enfant')),
         ];
-
+        
         if (array_sum($ticketsToCreate) === 0) {
             return response()->json([
                 'status'  => 'error',
@@ -71,7 +71,7 @@ class ClientController extends Controller
                 'vehicule'       => $request->input('vehicule', ''),
                 'vehiculeCount'  => $request->input('vehiculeCount', 0),
                 'hebergement'    => $request->input('hebergement', ''),
-                'prixTotal'      => $request->input('prixTotal', 0),
+                'prixTotal'      => (int)($request->input('prixTotal')),
                 'numero_commande'=> $numeroCommande,
                 'number_resident_adulte'     => $ticketsToCreate['resident_adulte'],
                 'number_resident_enfant'     => $ticketsToCreate['resident_enfant'],
