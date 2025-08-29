@@ -92,10 +92,10 @@ class ClientController extends Controller
         $ticketsGenerated = [];
 
         $labels = [
-            'resident_adulte'     => "Résidant Adulte",
-            'non_resident_adulte' => "Non Résidant Adulte",
-            'resident_enfant'     => "Résidant Enfant",
-            'non_resident_enfant' => "Non Résidant Enfant",
+            'resident_adulte'     => "RESULTAT ADULTE",
+            'non_resident_adulte' => "NON RESULTAT ADULTE",
+            'resident_enfant'     => "RESULTAT ENFANT",
+            'non_resident_enfant' => "NON RESULTAT ENFANT",
         ];
 
         foreach ($ticketsToCreate as $type => $quantity) {
