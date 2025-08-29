@@ -177,7 +177,7 @@ class ClientController extends Controller
                     imagedestroy($background);
                     imagedestroy($qrGd);
 
-                    $ticket->update(['qr_code' => $filePath]);
+                    $ticket->update(['qr_path' => $filePath]);
                 } catch (\Exception $e) {
                     return response()->json([
                         'status'  => 'error',
