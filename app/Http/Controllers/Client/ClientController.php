@@ -25,7 +25,7 @@ class ClientController extends Controller
             ], 401);
         }
 
-        // Validation basique
+        // Validation
         $validator = \Validator::make($request->all(), [
             'vehicule'       => 'nullable|string',
             'vehiculeCount'  => 'nullable|integer|min:0',
@@ -33,6 +33,10 @@ class ClientController extends Controller
             'prixTotal'      => 'required|numeric|min:0',
             'dateEntree'     => 'required|date',
             'dateExpiration' => 'required|date|after_or_equal:dateEntree',
+            'number_resident_adulte'      => 'nullable|integer|min:0',
+            'number_resident_enfant'      => 'nullable|integer|min:0',
+            'number_non_resident_adulte'  => 'nullable|integer|min:0',
+            'number_non_resident_enfant'  => 'nullable|integer|min:0',
         ]);
 
         if ($validator->fails()) {
@@ -44,11 +48,11 @@ class ClientController extends Controller
         }
 
         $ticketsToCreate = [
-            'resident_adulte'      => (int)($request->input('number_resident_adulte', 2)),
-            'non_resident_adulte'  => (int)($request->input('number_non_resident_adulte', 2)),
-            'resident_enfant'      => (int)($request->input('number_resident_enfant', 2)),
-            'non_resident_enfant'  => (int)($request->input('number_non_resident_enfant', 2)),
-        ];        
+            'resident_adulte'      => (int)($request->input('number_resident_adulte', 0)),
+            'non_resident_adulte'  => (int)($request->input('number_non_resident_adulte', 0)),
+            'resident_enfant'      => (int)($request->input('number_resident_enfant', 0)),
+            'non_resident_enfant'  => (int)($request->input('number_non_resident_enfant', 0)),
+        ];
 
         if (array_sum($ticketsToCreate) === 0) {
             return response()->json([
@@ -57,7 +61,7 @@ class ClientController extends Controller
             ], 400);
         }
 
-        // Générer numéro commande unique
+        // Numéro de commande unique
         $lastId = Commande_ticket::max('id') ?? 0;
         $numeroCommande = 'CMD' . ($lastId + 1);
 
@@ -69,12 +73,10 @@ class ClientController extends Controller
                 'hebergement'    => $request->input('hebergement', ''),
                 'prixTotal'      => $request->input('prixTotal', 0),
                 'numero_commande'=> $numeroCommande,
-
-                'number_resident_adulte'     => $request->input('number_resident_adulte', 0),
-                'number_resident_enfant'     => $request->input('number_resident_enfant', 0),
-                'number_non_resident_adulte' => $request->input('number_non_resident_adulte', 0),
-                'number_non_resident_enfant' => $request->input('number_non_resident_enfant', 0),
-
+                'number_resident_adulte'     => $ticketsToCreate['resident_adulte'],
+                'number_resident_enfant'     => $ticketsToCreate['resident_enfant'],
+                'number_non_resident_adulte' => $ticketsToCreate['non_resident_adulte'],
+                'number_non_resident_enfant' => $ticketsToCreate['non_resident_enfant'],
                 'dateEntree'     => $request->input('dateEntree'),
                 'dateExpiration' => $request->input('dateExpiration'),
             ]);
@@ -89,7 +91,6 @@ class ClientController extends Controller
         $prices = Price_ticket::all()->keyBy('type_user');
         $ticketsGenerated = [];
 
-        // Map des libellés à afficher
         $labels = [
             'resident_adulte'     => "Résidant Adulte",
             'non_resident_adulte' => "Non Résidant Adulte",
@@ -98,21 +99,19 @@ class ClientController extends Controller
         ];
 
         foreach ($ticketsToCreate as $type => $quantity) {
-            if ($quantity > 0 && !isset($prices[$type])) {
+            if ($quantity <= 0) continue;
+
+            if (!isset($prices[$type])) {
                 return response()->json([
                     'status'  => 'error',
                     'message' => "Aucun tarif trouvé pour le type : $type ❌"
                 ], 400);
             }
-        }
-
-        foreach ($ticketsToCreate as $type => $quantity) {
-            if ($quantity <= 0) continue;
 
             $price = $prices[$type]->price ?? 0;
 
             for ($i = 0; $i < $quantity; $i++) {
-                $ticketCode = Str::upper(Str::random(10));
+                $ticketCode = (string) Str::uuid();
 
                 $ticket = Ticket::create([
                     'commande_ticket_id' => $commande->id,
@@ -125,18 +124,13 @@ class ClientController extends Controller
                 ]);
 
                 try {
-                    // Générer QR code
+                    // QR code
                     $qrImage = QrCode::format('png')->size(300)->errorCorrection('H')->generate($ticketCode);
                     $qrGd = imagecreatefromstring($qrImage);
 
                     // Image décorée
-                    $width = 800;
-                    $height = 600;
+                    $width = 800; $height = 600;
                     $background = imagecreatetruecolor($width, $height);
-
-                    $white = imagecolorallocate($background, 255, 255, 255);
-
-                    // Dégradé rouge-orange
                     for ($y = 0; $y < $height; $y++) {
                         $ratio = $y / $height;
                         $r = (int)((1 - $ratio) * 220 + $ratio * 255);
@@ -146,6 +140,7 @@ class ClientController extends Controller
                         imageline($background, 0, $y, $width, $y, $color);
                     }
 
+                    $white = imagecolorallocate($background, 255, 255, 255);
                     $font = public_path('fonts/arial.ttf');
                     $labelText = $labels[$type] ?? "Ticket";
 
@@ -155,24 +150,23 @@ class ClientController extends Controller
                         $titleX = ($width - $titleWidth) / 2;
                         imagettftext($background, 50, 0, $titleX, 100, $white, $font, "TSINGY ROUGE");
                         imagettftext($background, 30, 0, 50, 180, $white, $font, $labelText);
-                        $dateText = "Valide du " . $ticket->date_start->format('d/m/Y') .
-                                    " au " . $ticket->date_end->format('d/m/Y');
+                        $dateText = "Valide du " . date('d/m/Y', strtotime($ticket->date_start)) .
+                                    " au " . date('d/m/Y', strtotime($ticket->date_end));
                         imagettftext($background, 20, 0, 50, $height - 50, $white, $font, $dateText);
                     } else {
                         imagestring($background, 5, 300, 50, "TSINGY ROUGE", $white);
                         imagestring($background, 4, 50, 150, $labelText, $white);
                         imagestring($background, 3, 50, $height - 50,
-                            "Du " . $ticket->date_start->format('d/m/Y') . " au " . $ticket->date_end->format('d/m/Y'),
+                            "Du " . date('d/m/Y', strtotime($ticket->date_start)) .
+                            " au " . date('d/m/Y', strtotime($ticket->date_end)),
                             $white
                         );
                     }
 
-                    // Positionner QR code
                     $qrWidth  = imagesx($qrGd);
                     $qrHeight = imagesy($qrGd);
                     imagecopy($background, $qrGd, $width - $qrWidth - 20, $height - $qrHeight - 20, 0, 0, $qrWidth, $qrHeight);
 
-                    // Sauvegarde finale
                     $filePath = 'tickets/' . $ticketCode . '.png';
                     ob_start();
                     imagepng($background);
