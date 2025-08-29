@@ -53,7 +53,7 @@ class ClientController extends Controller
             'resident_enfant'      => (int)($request->input('number_resident_enfant')),
             'non_resident_enfant'  => (int)($request->input('number_non_resident_enfant')),
         ];
-        
+
         if (array_sum($ticketsToCreate) === 0) {
             return response()->json([
                 'status'  => 'error',
@@ -99,7 +99,7 @@ class ClientController extends Controller
         ];
 
         foreach ($ticketsToCreate as $type => $quantity) {
-            if ($quantity <= 0) continue;
+            if ($quantity > 0) continue;
 
             if (!isset($prices[$type])) {
                 return response()->json([
