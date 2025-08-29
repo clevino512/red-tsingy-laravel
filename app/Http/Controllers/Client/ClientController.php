@@ -116,6 +116,7 @@ class ClientController extends Controller
                 $ticket = Ticket::create([
                     'commande_ticket_id' => $commande->id,
                     'type_user'         => $type,
+                    'price_ticket_id'   => $prices[$type]->id ?? null,
                     'prix'              => $price,
                     'code'              => $ticketCode,
                     'date_start'        => $commande->dateEntree,
