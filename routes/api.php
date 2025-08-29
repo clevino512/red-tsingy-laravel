@@ -37,6 +37,7 @@ Route::middleware(['auth:sanctum'])->group(function () {
         Route::put('/price-tickets-update/{id}', [PriceTicketController::class, 'update']);
         Route::delete('/price-tickets-destroy/{id}', [PriceTicketController::class, 'destroy']);
 
+        Route::post('/verify', [ClientController::class, 'verifyTicket']);
 
         Route::post('/mode-entrees-store', [ModeEntreeController::class, 'store']);
         Route::put('/mode-entrees-update/{id}', [ModeEntreeController::class, 'update']);

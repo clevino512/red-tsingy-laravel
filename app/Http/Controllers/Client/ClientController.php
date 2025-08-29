@@ -12,6 +12,7 @@ use SimpleSoftwareIO\QrCode\Facades\QrCode;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use App\Mail\TicketsMail;
+use Illuminate\Support\Facades\Hash;
 
 class ClientController extends Controller
 {
@@ -112,13 +113,14 @@ class ClientController extends Controller
 
             for ($i = 0; $i < $quantity; $i++) {
                 $ticketCode = (string) Str::uuid();
+                $ticketHashed = Hash::make($ticketCode);
 
                 $ticket = Ticket::create([
                     'commande_ticket_id' => $commande->id,
                     'type_user'         => $type,
                     'price_ticket_id'   => $prices[$type]->id ?? null,
                     'prix'              => $price,
-                    'code'              => $ticketCode,
+                    'code'              => $ticketHashed,
                     'date_start'        => $commande->dateEntree,
                     'date_end'          => $commande->dateExpiration,
                     'statut'            => 'Non accès'
@@ -211,29 +213,30 @@ class ClientController extends Controller
         ]);
     }
 
+
     public function verifyTicket(Request $request)
     {
-        $ticket = Ticket::where('code', $request->code)->first();
+        $inputCode = $request->code;
+
+        // Récupérer les tickets non utilisés et valides
+        $tickets = Ticket::where('statut', 'Non accès')
+                        ->where('date_start', '<=', now())
+                        ->where('date_end', '>=', now())
+                        ->get();
+
+        $ticket = null;
+        foreach ($tickets as $t) {
+            if (Hash::check($inputCode, $t->code)) {
+                $ticket = $t;
+                break;
+            }
+        }
 
         if (!$ticket) {
             return response()->json([
                 'status'  => 'error',
-                'message' => 'Ticket invalide ❌'
+                'message' => 'Ticket invalide ou expiré ❌'
             ], 404);
-        }
-
-        if (now()->lt($ticket->date_start) || now()->gt($ticket->date_end)) {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Ticket expiré ❌'
-            ], 403);
-        }
-
-        if ($ticket->statut === 'Accès') {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Ticket déjà utilisé ❌'
-            ], 403);
         }
 
         $ticket->update(['statut' => 'Accès']);
