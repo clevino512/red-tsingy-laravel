@@ -26,44 +26,13 @@ return new class extends Migration
             $table->string('hebergement');
             $table->integer('prixTotal');
             
-            //$table->integer('number_person');
+            $table->date('dateEntree');
+            $table->date('dateExpiration');
 
-            //$table->integer('number_adulte');
-            //$table->integer('total_price_adulte');
-
-            //$table->integer('number_enfant');
-            //$table->integer('total_price_enfant');
-
-            //$table->integer('number_residant_adulte');
-            //$table->integer('total_price_residant_adulte');
-
-            //$table->integer('number_residant_enfant');
-            //$table->integer('total_price_residant_enfant');
-
-            //$table->integer('number_non_residant_adulte');
-            //$table->integer('total_price_non_residant_adulte');
-
-            //$table->integer('number_non_residant_enfant');
-            //$table->integer('total_price_non_residant_enfant');
-
-            //$table->integer('number_parking');
-            //$table->integer('total_price_parking');
-
-            //$table->integer('number_chambre_familiale');
-            //$table->integer('total_price_chambre_familiale');
-
-            //$table->integer('number_chambre_simple');
-            //$table->integer('total_price_chambre_simple');
-
-            //$table->integer('number_chambre_couple');
-            //$table->integer('total_price_chambre_couple');
-
-            //$table->integer('number_etoile_tante');
-            //$table->integer('total_price_etoile_tante');
-
-            //$table->integer('total_price_hebergement');
-
-            //$table->integer('total_price');
+            $table->integer('number_resident_adulte');
+            $table->integer('number_resident_enfant');
+            $table->integer('number_non_resident_adulte');
+            $table->integer('number_non_resident_enfant');
 
             $table->timestamps();
         });
