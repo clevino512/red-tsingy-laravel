@@ -48,10 +48,10 @@ class ClientController extends Controller
         }
 
         $ticketsToCreate = [
-            'resident_adulte'      => (int)($request->input('number_resident_adulte')),
-            'non_resident_adulte'  => (int)($request->input('number_non_resident_adulte')),
-            'resident_enfant'      => (int)($request->input('number_resident_enfant')),
-            'non_resident_enfant'  => (int)($request->input('number_non_resident_enfant')),
+            'resident_adulte'      => 3,//(int)($request->input('number_resident_adulte')),
+            'non_resident_adulte'  => 3,//(int)($request->input('number_non_resident_adulte')),
+            'resident_enfant'      => 3,//(int)($request->input('number_resident_enfant')),
+            'non_resident_enfant'  => 3//(int)($request->input('number_non_resident_enfant')),
         ];
         
         if (array_sum($ticketsToCreate) === 0) {
@@ -71,7 +71,7 @@ class ClientController extends Controller
                 'vehicule'       => $request->input('vehicule', ''),
                 'vehiculeCount'  => $request->input('vehiculeCount', 0),
                 'hebergement'    => $request->input('hebergement', ''),
-                'prixTotal'      => (int)($request->input('prixTotal')),
+                'prixTotal'      => 300,//(int)($request->input('prixTotal')),
                 'numero_commande'=> $numeroCommande,
                 'number_resident_adulte'     => $ticketsToCreate['resident_adulte'],
                 'number_resident_enfant'     => $ticketsToCreate['resident_enfant'],
