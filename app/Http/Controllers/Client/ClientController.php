@@ -91,7 +91,6 @@ class ClientController extends Controller
     $prices = Price_ticket::all()->keyBy('type_user');
     $ticketsGenerated = [];
 
-    // ⚠️ si les prix ne couvrent pas tous les types demandés
     foreach ($ticketsToCreate as $type => $quantity) {
         if ($quantity > 0 && !isset($prices[$type])) {
             return response()->json([
