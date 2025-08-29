@@ -21,18 +21,18 @@ return new class extends Migration
 
             $table->string('numero_commande')->unique();
 
-            $table->string('vehicule');
-            $table->integer('vehiculeCount');
-            $table->string('hebergement');
+            $table->string('vehicule')->nullable();
+            $table->integer('vehiculeCount')->nullable();
+            $table->string('hebergement')->nullable();
             $table->integer('prixTotal');
             
             $table->date('dateEntree');
             $table->date('dateExpiration');
 
-            $table->integer('number_resident_adulte');
-            $table->integer('number_resident_enfant');
-            $table->integer('number_non_resident_adulte');
-            $table->integer('number_non_resident_enfant');
+            $table->integer('number_resident_adulte')->nullable();
+            $table->integer('number_resident_enfant')->nullable();
+            $table->integer('number_non_resident_adulte')->nullable();
+            $table->integer('number_non_resident_enfant')->nullable();
 
             $table->timestamps();
         });
