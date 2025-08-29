@@ -48,16 +48,21 @@ class ClientController extends Controller
         }
 
         $ticketsToCreate = [
-            'resident_adulte'      => (int)($request->input('number_resident_adulte', 0)),
-            'non_resident_adulte'  => (int)($request->input('number_non_resident_adulte', 0)),
-            'resident_enfant'      => (int)($request->input('number_resident_enfant', 0)),
-            'non_resident_enfant'  => (int)($request->input('number_non_resident_enfant', 0)),
+            'resident_adulte'      => (int)($request->input('number_resident_adulte')),
+            'non_resident_adulte'  => (int)($request->input('number_non_resident_adulte')),
+            'resident_enfant'      => (int)($request->input('number_resident_enfant')),
+            'non_resident_enfant'  => (int)($request->input('number_non_resident_enfant')),
         ];
+
+        return response()->json([
+            'status' => 'success',
+            'ticketsToCreate' => $ticketsToCreate
+        ]);
 
         if (array_sum($ticketsToCreate) === 0) {
             return response()->json([
                 'status'  => 'error',
-                'message' => 'Aucun ticket demandé ❌'
+                'message' => 'Aucun ticket demandé ❌',
             ], 400);
         }
 

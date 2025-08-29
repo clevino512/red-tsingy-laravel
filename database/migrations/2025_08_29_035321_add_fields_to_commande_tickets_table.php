@@ -12,10 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('commande_tickets', function (Blueprint $table) {
-            $table->integer('number_resident_adulte')->default(0)->after('prixTotal');
-            $table->integer('number_resident_enfant')->default(0)->after('number_resident_adulte');
-            $table->integer('number_non_resident_adulte')->default(0)->after('number_resident_enfant');
-            $table->integer('number_non_resident_enfant')->default(0)->after('number_non_resident_adulte');
+            $table->integer('number_resident_adulte')->nullable()->after('prixTotal');
+            $table->integer('number_resident_enfant')->nullable()->after('number_resident_adulte');
+            $table->integer('number_non_resident_adulte')->nullable()->after('number_resident_enfant');
+            $table->integer('number_non_resident_enfant')->nullable()->after('number_non_resident_adulte');
 
             $table->date('dateEntree')->nullable()->after('number_non_resident_enfant');
             $table->date('dateExpiration')->nullable()->after('dateEntree');
