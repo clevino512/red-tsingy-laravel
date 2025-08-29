@@ -40,11 +40,19 @@ class ClientController extends Controller
 
     $commande = Commande_ticket::create([
         'user_id'        => $user->id,
-        'vehicule'  => $request->input('vehicule', ''),
-        'vehiculeCount'  => $request->input('vehiculeCount', ''),
-        'hebergement'=> $request->input('hebergement'),
-        'prixTotal'=> $request->input('prixTotal'),
+        'vehicule'       => $request->input('vehicule', ''),
+        'vehiculeCount'  => $request->input('vehiculeCount', 0),
+        'hebergement'    => $request->input('hebergement', ''),
+        'prixTotal'      => $request->input('prixTotal', 0),
         'numero_commande'=> $numeroCommande,
+    
+        'number_resident_adulte'     => $request->input('number_resident_adulte', 0),
+        'number_resident_enfant'     => $request->input('number_resident_enfant', 0),
+        'number_non_resident_adulte' => $request->input('number_non_resident_adulte', 0),
+        'number_non_resident_enfant' => $request->input('number_non_resident_enfant', 0),
+    
+        'dateEntree'     => $request->input('dateEntree'),
+        'dateExpiration' => $request->input('dateExpiration'),
     ]);
 
     $prices = Price_ticket::all()->keyBy('type_user');
