@@ -63,14 +63,22 @@ class ClientController extends Controller
             
             for ($i = 0; $i < $quantity; $i++) {
                 $uniqueCode = (string) Str::uuid();
+
+                $dateStart = $request->input('dateEntree') 
+                ? \Carbon\Carbon::parse($request->input('dateEntree')) 
+                : now();
+                
+                $dateEnd = $request->input('dateExpiration') 
+                ? \Carbon\Carbon::parse($request->input('dateExpiration')) 
+                : now()->addDay();
                 
                 $ticket = Ticket::create([
                     'commande_ticket_id' => $commande->id,
                     'price_ticket_id'    => $prices[$type]->id,
                     'type_user'          => $type,
                     'statut'             => 'Non accès',
-                    'date_start'         => $request->input('dateEntree', ''),
-                    'date_end'           => $request->input('dateExpiration', ''),
+                    'date_start'         => $dateStart,
+                    'date_end'           => $dateEnd,
                     'code'               => $uniqueCode,
                 ]);
 
